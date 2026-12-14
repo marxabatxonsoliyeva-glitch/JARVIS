@@ -1,0 +1,68 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JARVIS AI</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;background:#050b16;color:#00cfff;
+font-family:Arial;text-align:center;padding:25px;
+}
+h1{font-size:38px;letter-spacing:6px}
+.circle{
+width:210px;height:210px;border:3px solid #00cfff;
+border-radius:50%;margin:40px auto;
+display:flex;align-items:center;justify-content:center;
+box-shadow:0 0 30px #007bff;
+font-size:65px;
+}
+button{
+background:#071e35;color:#00d9ff;
+border:1px solid #00cfff;border-radius:12px;
+padding:15px;margin:8px;font-size:17px;
+}
+#answer{color:white;margin:25px;min-height:40px}
+input{
+background:#101e30;color:white;padding:14px;
+border:1px solid #00cfff;border-radius:10px;width:90%;
+}
+</style>
+</head>
+<body>
+<h1>J.A.R.V.I.S</h1>
+<p>PERSONAL AI SYSTEM</p>
+<div class="circle">◉</div>
+<p id="status">SYSTEM ONLINE</p>
+<input id="question" placeholder="Buyruq yozing...">
+<br>
+<button onclick="ask()">SEND</button>
+<button onclick="listen()">🎤 MICROPHONE</button>
+<div id="answer">JARVIS tayyor.</div>
+<script>
+function ask(){
+let q=document.getElementById("question").value;
+let a=document.getElementById("answer");
+if(!q.trim())return;
+a.innerText="Buyruq qabul qilindi: "+q;
+}
+function listen(){
+if(!('webkitSpeechRecognition' in window)){
+document.getElementById("answer").innerText="Brauzer ovozli boshqaruvni qo‘llamaydi.";
+return;
+}
+let r=new webkitSpeechRecognition();
+r.lang="uz-UZ";
+r.onresult=e=>{
+document.getElementById("question").value=e.results[0][0].transcript;
+ask();
+};
+r.start();
+document.getElementById("status").innerText="LISTENING...";
+r.onend=()=>document.getElementById("status").innerText="SYSTEM ONLINE";
+}
+</script>
+</body>
+</html>
